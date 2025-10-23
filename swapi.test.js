@@ -51,3 +51,23 @@ it("Deve retornar mensagem de erro, quando buscar uma pessoa inesistente", async
         detail:'Not found'
     });
 });
+
+it("Deve retornar mensagem de erro, quando buscar uma pessoa inesistente", async () => {
+    const resposta = await request("https://swapi.dev/api/")
+    .get('/planets/9999/');
+    expect(resposta.status).toBe(404);
+    console.log(resposta);
+    expect(resposta.body).toMatchObject({
+        detail:'Not found'
+    });
+});
+
+it("Deve retornar mensagem de erro, quando buscar uma pessoa inesistente", async () => {
+    const resposta = await request("https://swapi.dev/api/")
+    .get('/starships/9999/');
+    expect(resposta.status).toBe(404);
+    console.log(resposta);
+    expect(resposta.body).toMatchObject({
+        detail:'Not found'
+    });
+});
